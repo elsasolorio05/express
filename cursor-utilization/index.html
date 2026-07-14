@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adobe × Cursor — Day-to-Day Utilization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+
+    <div class="app">
+      <header class="hero">
+        <div class="logo-lockup" aria-label="Cursor and Adobe">
+          <div class="logo-pair">
+            <img class="logo logo-cursor" src="assets/cursor-logo.svg" alt="Cursor" />
+            <span class="logo-name">Cursor</span>
+          </div>
+          <span class="logo-divider" aria-hidden="true">×</span>
+          <div class="logo-pair">
+            <img class="logo logo-adobe" src="assets/adobe-logo.svg" alt="Adobe" />
+            <span class="logo-name">Adobe</span>
+          </div>
+        </div>
+        <h1>Use Cursor more meaningfully, every day</h1>
+        <p class="hero-lede">
+          A practical playbook for model routing, context hygiene, and enterprise
+          controls—so volume work stays cheap and high-signal work stays sharp.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#model-selection">Model selection</a>
+          <a class="btn btn-ghost" href="#modes">Modes</a>
+          <a class="btn btn-ghost" href="#context-management">Context</a>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <p class="sidebar-label">Guide</p>
+          <nav class="nav" id="section-nav" aria-label="Guide sections"></nav>
+        </aside>
+
+        <main class="main" id="content"></main>
+      </div>
+
+      <footer class="footer">
+        <p>Adobe engineering · Cursor utilization guide</p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
