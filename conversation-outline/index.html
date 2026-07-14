@@ -12,6 +12,7 @@
         --card: #fffdf8;
         --bg: #f5f1ea;
         --adobe: #eb1000;
+        --sidebar: 280px;
       }
 
       * {
@@ -27,14 +28,14 @@
       }
 
       .page {
-        max-width: 860px;
+        max-width: 1100px;
         margin: 0 auto;
         padding: 40px 20px 72px;
       }
 
       .heading {
         text-align: center;
-        margin-bottom: 40px;
+        margin-bottom: 32px;
         padding-bottom: 28px;
         border-bottom: 1px solid var(--line);
       }
@@ -75,12 +76,57 @@
         font-size: 1rem;
       }
 
+      .layout {
+        display: grid;
+        grid-template-columns: var(--sidebar) 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .objectives {
+        position: sticky;
+        top: 20px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 16px;
+      }
+
+      .objectives h2 {
+        margin: 0 0 14px;
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        border: 0;
+        padding: 0;
+      }
+
+      .objectives ol {
+        margin: 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .objectives li {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .objectives li strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .content {
+        min-width: 0;
+      }
+
       .toc {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        justify-content: center;
-        margin: 0 0 36px;
+        margin: 0 0 28px;
       }
 
       .toc a {
@@ -98,13 +144,25 @@
       }
 
       section h2 {
-        margin: 0 0 14px;
+        margin: 0 0 10px;
         font-size: 1.45rem;
         padding-bottom: 10px;
         border-bottom: 2px solid var(--ink);
       }
 
-      .question {
+      .objective-headline {
+        margin: 0 0 14px;
+        padding: 12px 14px;
+        border-left: 3px solid var(--adobe);
+        background: rgba(235, 16, 0, 0.06);
+        border-radius: 0 10px 10px 0;
+        color: var(--ink);
+        font-size: 0.98rem;
+        font-weight: 600;
+      }
+
+      .question,
+      .guide-card {
         background: var(--card);
         border: 1px solid var(--line);
         border-radius: 14px;
@@ -112,19 +170,46 @@
         margin-bottom: 10px;
       }
 
-      .question h3 {
+      .question h3,
+      .guide-card h3 {
         margin: 0 0 6px;
         font-size: 1.05rem;
         font-weight: 600;
       }
 
-      .question p {
+      .question p,
+      .guide-card p {
         margin: 0;
         color: var(--muted);
       }
 
       .question strong {
         color: var(--ink);
+      }
+
+      .guide-card a {
+        display: inline-flex;
+        align-items: center;
+        margin-top: 8px;
+        color: var(--adobe);
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+      }
+
+      .guide-card a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .objectives {
+          position: relative;
+          top: 0;
+        }
       }
     </style>
   </head>
@@ -146,79 +231,125 @@
         <p>Conversation outline</p>
       </header>
 
-      <nav class="toc">
-        <a href="#ai-landscape">Current AI Landscape</a>
-        <a href="#legacy-code">Legacy Code</a>
-        <a href="#organization">Organization</a>
-        <a href="#day-to-day">More Effective Day-to-Day Use</a>
-      </nav>
+      <div class="layout">
+        <aside class="objectives">
+          <h2>Objectives</h2>
+          <ol>
+            <li>
+              <strong>Understand Adobe's current AI Development landscape, challenges + opportunities</strong>
+            </li>
+            <li>
+              <strong>How Cursor differentiates from GitHub Copilot and Claude Code</strong>
+            </li>
+            <li>
+              <strong>Understand Adobe’s decision-making process + path to broader adoption</strong>
+            </li>
+            <li>
+              <strong>Maximize day-to-day effectiveness with Cursor</strong>
+            </li>
+          </ol>
+        </aside>
 
-      <section id="ai-landscape">
-        <h2>1. Current AI Landscape</h2>
+        <main class="content">
+          <nav class="toc">
+            <a href="#ai-landscape">Current AI Landscape</a>
+            <a href="#legacy-code">Legacy Code</a>
+            <a href="#organization">Organization</a>
+            <a href="#day-to-day">More Effective Day-to-Day Use</a>
+          </nav>
 
-        <div class="question">
-          <h3>Walk me through how AI coding tools are being used today.</h3>
-          <p>Team is using <strong>Copilot</strong> and <strong>Claude Code</strong> — where does each show up in real workflows?</p>
-        </div>
+          <section id="ai-landscape">
+            <h2>1. Current AI Landscape</h2>
+            <p class="objective-headline">
+              Objective: Understand Adobe's current AI Development landscape, challenges + opportunities
+            </p>
 
-        <div class="question">
-          <h3>What pain points are being addressed?</h3>
-          <p>As it relates to folks within the Creative Cloud business unit.</p>
-        </div>
+            <div class="question">
+              <h3>Walk me through how AI coding tools are being used today.</h3>
+              <p>Team is using <strong>Copilot</strong> and <strong>Claude Code</strong> — where does each show up in real workflows?</p>
+            </div>
 
-        <div class="question">
-          <h3>What does success look like?</h3>
-        </div>
+            <div class="question">
+              <h3>What pain points are being addressed?</h3>
+              <p>As it relates to folks within the Creative Cloud business unit.</p>
+            </div>
 
-        <div class="question">
-          <h3>What about budget?</h3>
-        </div>
+            <div class="question">
+              <h3>What does success look like?</h3>
+            </div>
 
-        <div class="question">
-          <h3>Where in the SDLC do these tools plug in?</h3>
-        </div>
+            <div class="question">
+              <h3>What about budget?</h3>
+            </div>
 
-        <div class="question">
-          <h3>Are developers choosing individually or is it team-based?</h3>
-          <p>There’s an open policy — what typically drives teams toward a tool?</p>
-        </div>
-      </section>
+            <div class="question">
+              <h3>Where in the SDLC do these tools plug in?</h3>
+            </div>
 
-      <section id="legacy-code">
-        <h2>2. Legacy Code</h2>
+            <div class="question">
+              <h3>Are developers choosing individually or is it team-based?</h3>
+              <p>There’s an open policy — what typically drives teams toward a tool?</p>
+            </div>
+          </section>
 
-        <div class="question">
-          <h3>Adobe has some incredibly large monorepos. How does that impact AI-assisted development today?</h3>
-        </div>
-      </section>
+          <section id="legacy-code">
+            <h2>2. Legacy Code</h2>
+            <p class="objective-headline">
+              Objective: Understand Adobe's current AI Development landscape, challenges + opportunities
+            </p>
 
-      <section id="organization">
-        <h2>3. Organization</h2>
+            <div class="question">
+              <h3>Adobe has some incredibly large monorepos. How does that impact AI-assisted development today?</h3>
+            </div>
+          </section>
 
-        <div class="question">
-          <h3>If Adobe eventually standardized—or at least recommended—one AI coding workflow, how would those decisions typically get made?</h3>
-        </div>
+          <section id="organization">
+            <h2>3. Organization</h2>
+            <p class="objective-headline">
+              Objective: Understand Adobe’s decision-making process + path to broader adoption
+            </p>
 
-        <div class="question">
-          <h3>What teams are involved?</h3>
-        </div>
+            <div class="question">
+              <h3>If Adobe eventually standardized—or at least recommended—one AI coding workflow, how would those decisions typically get made?</h3>
+            </div>
 
-        <div class="question">
-          <h3>Security process?</h3>
-        </div>
-      </section>
+            <div class="question">
+              <h3>What teams are involved?</h3>
+            </div>
 
-      <section id="day-to-day">
-        <h2>4. More Effective Day-to-Day Use</h2>
+            <div class="question">
+              <h3>Security process?</h3>
+            </div>
+          </section>
 
-        <div class="question">
-          <h3>Model selection</h3>
-        </div>
+          <section id="day-to-day">
+            <h2>4. More Effective Day-to-Day Use</h2>
+            <p class="objective-headline">
+              Objective: Maximize day-to-day effectiveness with Cursor
+            </p>
 
-        <div class="question">
-          <h3>Context management</h3>
-        </div>
-      </section>
+            <div class="question">
+              <h3>Model selection</h3>
+            </div>
+
+            <div class="question">
+              <h3>Context management</h3>
+            </div>
+
+            <div class="guide-card">
+              <h3>Guide</h3>
+              <p>Cursor utilization guide for day-to-day effectiveness.</p>
+              <a
+                href="https://rawcdn.githack.com/elsasolorio05/express/cursor/adobe-cursor-utilization-043d/cursor-utilization/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                guide
+              </a>
+            </div>
+          </section>
+        </main>
+      </div>
     </div>
   </body>
 </html>
