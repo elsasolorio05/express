@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adobe Principal Engineer Conversation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">Ae</div>
+          <div>
+            <p class="brand-kicker">Conversation Outline</p>
+            <h1>Principal Engineer @ Adobe</h1>
+          </div>
+        </div>
+
+        <div class="meta-card">
+          <p class="meta-label">Focus</p>
+          <p class="meta-text">
+            AI coding tools, Creative Cloud reality, org process, and day-to-day effectiveness.
+          </p>
+          <div class="progress-block">
+            <div class="progress-row">
+              <span>Notes captured</span>
+              <strong id="progress-count">0 / 0</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="nav" id="section-nav" aria-label="Conversation sections"></nav>
+
+        <div class="sidebar-actions">
+          <button type="button" class="ghost-btn" id="export-btn">Export notes</button>
+          <button type="button" class="ghost-btn danger" id="clear-btn">Clear notes</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Discovery conversation</p>
+            <h2 id="active-section-title">Current AI Landscape</h2>
+            <p class="lede" id="active-section-lede">
+              Establish how AI coding tools are used today inside Creative Cloud and beyond.
+            </p>
+          </div>
+          <div class="topbar-tools">
+            <label class="toggle">
+              <input type="checkbox" id="focus-mode" />
+              <span>Focus mode</span>
+            </label>
+            <button type="button" class="primary-btn" id="prev-btn">Previous</button>
+            <button type="button" class="primary-btn" id="next-btn">Next section</button>
+          </div>
+        </header>
+
+        <section class="panel" id="questions-panel" aria-live="polite"></section>
+
+        <footer class="footer">
+          <p>
+            Tip: capture short phrases during the conversation, then expand afterward. Notes autosave
+            in this browser.
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
