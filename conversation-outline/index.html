@@ -14,67 +14,39 @@
   </head>
   <body>
     <div class="app">
-      <aside class="sidebar" id="sidebar">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">Ae</div>
-          <div>
-            <p class="brand-kicker">Conversation Outline</p>
-            <h1>Principal Engineer @ Adobe</h1>
+      <header class="hero">
+        <div class="logo-lockup" aria-label="Cursor and Adobe">
+          <div class="logo-pair">
+            <img class="logo logo-cursor" src="assets/cursor-logo.svg" alt="Cursor" />
+            <span class="logo-name">Cursor</span>
+          </div>
+          <span class="logo-divider" aria-hidden="true">×</span>
+          <div class="logo-pair">
+            <img class="logo logo-adobe" src="assets/adobe-logo.svg" alt="Adobe" />
+            <span class="logo-name">Adobe</span>
           </div>
         </div>
+        <p class="brand-kicker">Conversation Outline</p>
+        <h1>Principal Engineer @ Adobe</h1>
+      </header>
 
-        <div class="meta-card">
-          <p class="meta-label">Focus</p>
-          <p class="meta-text">
-            AI coding tools, Creative Cloud reality, org process, and day-to-day effectiveness.
-          </p>
-          <div class="progress-block">
-            <div class="progress-row">
-              <span>Notes captured</span>
-              <strong id="progress-count">0 / 0</strong>
-            </div>
-            <div class="progress-track" aria-hidden="true">
-              <div class="progress-fill" id="progress-fill"></div>
-            </div>
-          </div>
-        </div>
+      <div class="layout">
+        <aside class="sidebar" id="sidebar">
+          <nav class="nav" id="section-nav" aria-label="Conversation sections"></nav>
+        </aside>
 
-        <nav class="nav" id="section-nav" aria-label="Conversation sections"></nav>
-
-        <div class="sidebar-actions">
-          <button type="button" class="ghost-btn" id="export-btn">Export notes</button>
-          <button type="button" class="ghost-btn danger" id="clear-btn">Clear notes</button>
-        </div>
-      </aside>
-
-      <main class="main">
-        <header class="topbar">
-          <div>
-            <p class="eyebrow">Discovery conversation</p>
+        <main class="main">
+          <header class="topbar">
             <h2 id="active-section-title">Current AI Landscape</h2>
-            <p class="lede" id="active-section-lede">
-              Establish how AI coding tools are used today inside Creative Cloud and beyond.
-            </p>
-          </div>
-          <div class="topbar-tools">
-            <label class="toggle">
-              <input type="checkbox" id="focus-mode" />
-              <span>Focus mode</span>
-            </label>
-            <button type="button" class="primary-btn" id="prev-btn">Previous</button>
-            <button type="button" class="primary-btn" id="next-btn">Next section</button>
-          </div>
-        </header>
+            <div class="topbar-tools">
+              <button type="button" class="primary-btn" id="prev-btn">Previous</button>
+              <button type="button" class="primary-btn" id="next-btn">Next section</button>
+            </div>
+          </header>
 
-        <section class="panel" id="questions-panel" aria-live="polite"></section>
-
-        <footer class="footer">
-          <p>
-            Tip: capture short phrases during the conversation, then expand afterward. Notes autosave
-            in this browser.
-          </p>
-        </footer>
-      </main>
+          <section class="panel" id="questions-panel" aria-live="polite"></section>
+        </main>
+      </div>
     </div>
 
     <script src="app.js"></script>
