@@ -4,15 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Principal Engineer @ Adobe — Conversation Outline</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
-        --ink: #14120b;
-        --muted: #5f5a52;
-        --line: #e4ddd2;
+        --bg: #f4f1eb;
         --card: #fffdf8;
-        --bg: #f5f1ea;
-        --adobe: #eb1000;
-        --sidebar: 280px;
+        --ink: #1a1a1a;
+        --muted: #5f5a52;
+        --line: rgba(26, 26, 26, 0.12);
+        --accent: #eb1000;
+        --accent-soft: #ffe7e4;
+        --chip: #ebe4d8;
+        --shadow: 0 18px 50px rgba(36, 28, 18, 0.08);
+        --sidebar: 300px;
+        --font: "IBM Plex Sans", system-ui, sans-serif;
+        --serif: "IBM Plex Serif", Georgia, serif;
       }
 
       * {
@@ -21,96 +32,130 @@
 
       body {
         margin: 0;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        min-height: 100vh;
+        font-family: var(--font);
         color: var(--ink);
-        background: var(--bg);
-        line-height: 1.5;
+        background:
+          radial-gradient(circle at top left, rgba(235, 16, 0, 0.08), transparent 32%),
+          linear-gradient(180deg, #f7f3ec 0%, #efe8dc 100%);
+      }
+
+      button,
+      a {
+        font: inherit;
       }
 
       .page {
-        max-width: 1100px;
+        max-width: 1180px;
         margin: 0 auto;
-        padding: 40px 20px 72px;
+        padding: 28px 22px 56px;
       }
 
       .heading {
         text-align: center;
-        margin-bottom: 32px;
-        padding-bottom: 28px;
-        border-bottom: 1px solid var(--line);
+        margin-bottom: 28px;
       }
 
-      .logos {
-        display: flex;
+      .logo-lockup {
+        display: inline-flex;
         align-items: center;
-        justify-content: center;
-        gap: 16px;
-        margin-bottom: 18px;
+        gap: 14px;
+        margin-bottom: 16px;
+        padding: 12px 20px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 253, 248, 0.95);
+        box-shadow: var(--shadow);
+      }
+
+      .logo-pair {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
       }
 
       .logo {
-        width: 48px;
-        height: 48px;
+        width: 36px;
+        height: 36px;
         display: block;
       }
 
       .logo-adobe {
-        border-radius: 10px;
+        border-radius: 8px;
+      }
+
+      .logo-name {
+        font-weight: 600;
+        font-size: 1.05rem;
       }
 
       .x {
-        font-size: 22px;
         color: var(--muted);
+        font-size: 1.2rem;
+      }
+
+      .kicker {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
       }
 
       .heading h1 {
         margin: 0;
-        font-size: 2rem;
-        line-height: 1.2;
-        font-weight: 700;
-      }
-
-      .heading p {
-        margin: 8px 0 0;
-        color: var(--muted);
-        font-size: 1rem;
+        font-family: var(--serif);
+        font-size: clamp(1.9rem, 3vw, 2.5rem);
+        font-weight: 600;
       }
 
       .layout {
         display: grid;
         grid-template-columns: var(--sidebar) 1fr;
-        gap: 24px;
+        gap: 22px;
         align-items: start;
       }
 
-      .objectives {
+      .sidebar {
+        display: grid;
+        gap: 12px;
         position: sticky;
-        top: 20px;
+        top: 18px;
+      }
+
+      .objectives,
+      .nav-item,
+      .question,
+      .panel-card {
         background: var(--card);
         border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 18px 16px;
+        box-shadow: var(--shadow);
+      }
+
+      .objectives {
+        border-radius: 18px;
+        padding: 16px;
       }
 
       .objectives h2 {
-        margin: 0 0 14px;
-        font-size: 1rem;
-        letter-spacing: 0.04em;
+        margin: 0 0 12px;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        border: 0;
-        padding: 0;
+        color: var(--muted);
       }
 
       .objectives ol {
         margin: 0;
         padding-left: 18px;
         display: grid;
-        gap: 12px;
+        gap: 10px;
       }
 
       .objectives li {
         color: var(--muted);
-        font-size: 0.92rem;
+        font-size: 0.9rem;
+        line-height: 1.4;
       }
 
       .objectives li strong {
@@ -118,61 +163,134 @@
         font-weight: 600;
       }
 
-      .content {
+      .nav {
+        display: grid;
+        gap: 10px;
+      }
+
+      .nav-item {
+        width: 100%;
+        text-align: left;
+        border-radius: 16px;
+        padding: 14px;
+        cursor: pointer;
+        transition: transform 160ms ease, border-color 160ms ease;
+      }
+
+      .nav-item:hover {
+        transform: translateY(-1px);
+        border-color: rgba(235, 16, 0, 0.28);
+      }
+
+      .nav-item.active {
+        border-color: rgba(235, 16, 0, 0.4);
+        background: linear-gradient(180deg, #fff8f6, #fffdf8);
+      }
+
+      .nav-item .index {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+        background: var(--chip);
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+
+      .nav-item.active .index {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .nav-item strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .nav-item span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.84rem;
+        line-height: 1.4;
+      }
+
+      .main {
         min-width: 0;
       }
 
-      .toc {
+      .topbar {
         display: flex;
-        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+
+      .topbar h2 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+        font-weight: 600;
+      }
+
+      .topbar-tools {
+        display: flex;
         gap: 8px;
-        margin: 0 0 28px;
       }
 
-      .toc a {
-        text-decoration: none;
-        color: var(--ink);
-        background: var(--card);
-        border: 1px solid var(--line);
+      .primary-btn {
+        border: 0;
         border-radius: 999px;
-        padding: 8px 12px;
-        font-size: 0.92rem;
+        padding: 10px 14px;
+        background: var(--ink);
+        color: #fff;
+        cursor: pointer;
       }
 
-      section {
-        margin-bottom: 36px;
-      }
-
-      section h2 {
-        margin: 0 0 10px;
-        font-size: 1.45rem;
-        padding-bottom: 10px;
-        border-bottom: 2px solid var(--ink);
+      .primary-btn:disabled {
+        opacity: 0.45;
+        cursor: default;
       }
 
       .objective-headline {
         margin: 0 0 14px;
         padding: 12px 14px;
-        border-left: 3px solid var(--adobe);
+        border-left: 3px solid var(--accent);
         background: rgba(235, 16, 0, 0.06);
-        border-radius: 0 10px 10px 0;
-        color: var(--ink);
-        font-size: 0.98rem;
+        border-radius: 0 12px 12px 0;
         font-weight: 600;
       }
 
+      .panel {
+        display: grid;
+        gap: 12px;
+      }
+
       .question {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 16px 18px;
+        border-radius: 18px;
+        padding: 18px 20px;
+      }
+
+      .badge {
+        display: inline-flex;
         margin-bottom: 10px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: var(--chip);
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
       }
 
       .question h3 {
         margin: 0 0 6px;
-        font-size: 1.05rem;
-        font-weight: 600;
+        font-size: 1.08rem;
+        line-height: 1.4;
       }
 
       .question p {
@@ -189,21 +307,18 @@
         align-items: center;
         justify-content: center;
         min-height: 72px;
-        margin-top: 14px;
-        padding: 18px 20px;
-        border: 2px solid var(--adobe);
-        border-radius: 14px;
+        border: 2px solid var(--accent);
+        border-radius: 18px;
         background: #fff5f3;
-        color: var(--adobe);
+        color: var(--accent);
         font-size: 1.25rem;
         font-weight: 700;
-        letter-spacing: 0.02em;
         text-decoration: none;
-        text-transform: lowercase;
+        box-shadow: var(--shadow);
       }
 
       a.guide-box:hover {
-        background: var(--adobe);
+        background: var(--accent);
         color: #fff;
       }
 
@@ -212,9 +327,14 @@
           grid-template-columns: 1fr;
         }
 
-        .objectives {
+        .sidebar {
           position: relative;
           top: 0;
+        }
+
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
         }
       }
     </style>
@@ -222,137 +342,237 @@
   <body>
     <div class="page">
       <header class="heading">
-        <div class="logos" aria-label="Cursor and Adobe">
-          <svg class="logo" viewBox="600 300 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cursor">
-            <path fill="#14120B" d="M999.994 554.294C999.994 559.859 999.994 565.419 999.962 570.984C999.935 575.67 999.882 580.357 999.753 585.038C999.475 595.247 998.875 605.542 997.059 615.639C995.217 625.88 992.212 635.409 987.477 644.718C982.822 653.861 976.738 662.233 969.485 669.491C962.227 676.748 953.861 682.828 944.712 687.482C935.409 692.217 925.875 695.222 915.633 697.065C905.537 698.88 895.242 699.48 885.033 699.759C880.346 699.887 875.665 699.941 870.978 699.968C865.413 700.005 859.853 700 854.288 700H745.695C740.13 700 734.571 700 729.005 699.968C724.319 699.941 719.632 699.887 714.951 699.759C704.742 699.48 694.447 698.88 684.35 697.065C674.109 695.222 664.58 692.217 655.271 687.482C646.128 682.828 637.756 676.743 630.499 669.491C623.241 662.233 617.161 653.866 612.507 644.718C607.772 635.414 604.767 625.88 602.925 615.639C601.109 605.542 600.509 595.247 600.23 585.038C600.102 580.352 600.048 575.67 600.021 570.984C600 565.419 600 559.859 600 554.294V445.701C600 440.136 600 434.576 600.032 429.011C600.059 424.324 600.112 419.637 600.241 414.956C600.52 404.747 601.119 394.452 602.935 384.356C604.778 374.115 607.783 364.586 612.518 355.277C617.172 346.133 623.257 337.762 630.509 330.504C637.767 323.246 646.133 317.167 655.282 312.512C664.586 307.777 674.12 304.772 684.361 302.93C694.458 301.114 704.752 300.514 714.961 300.236C719.648 300.107 724.329 300.054 729.016 300.027C734.576 300 740.136 300 745.701 300H854.294C859.859 300 865.419 300 870.984 300.032C875.67 300.059 880.357 300.112 885.038 300.241C895.247 300.52 905.542 301.119 915.639 302.935C925.88 304.778 935.409 307.783 944.718 312.518C953.861 317.172 962.233 323.257 969.491 330.509C976.748 337.767 982.828 346.133 987.482 355.282C992.217 364.586 995.222 374.12 997.065 384.361C998.88 394.458 999.48 404.752 999.759 414.961C999.887 419.648 999.941 424.329 999.968 429.016C1000.01 434.581 1000 440.141 1000 445.706V554.299L999.994 554.294Z"/>
-            <path fill="#EDECEC" d="M920.015 424.958L805.919 359.086C802.256 356.97 797.735 356.97 794.071 359.086L679.981 424.958C676.901 426.736 675 430.025 675 433.587V566.419C675 569.981 676.901 573.269 679.981 575.048L794.077 640.92C797.74 643.036 802.261 643.036 805.925 640.92L920.02 575.048C923.1 573.269 925.001 569.981 925.001 566.419V433.587C925.001 430.025 923.1 426.736 920.02 424.958H920.015ZM912.848 438.911L802.706 629.682C801.961 630.968 799.995 630.443 799.995 628.954V504.039C799.995 501.543 798.662 499.234 796.498 497.981L688.321 435.526C687.036 434.781 687.561 432.816 689.05 432.816H909.334C912.462 432.816 914.417 436.206 912.853 438.917H912.848V438.911Z"/>
-          </svg>
+        <div class="logo-lockup" aria-label="Cursor and Adobe">
+          <div class="logo-pair">
+            <svg class="logo" viewBox="600 300 400 400" xmlns="http://www.w3.org/2000/svg" aria-label="Cursor">
+              <path fill="#14120B" d="M999.994 554.294C999.994 559.859 999.994 565.419 999.962 570.984C999.935 575.67 999.882 580.357 999.753 585.038C999.475 595.247 998.875 605.542 997.059 615.639C995.217 625.88 992.212 635.409 987.477 644.718C982.822 653.861 976.738 662.233 969.485 669.491C962.227 676.748 953.861 682.828 944.712 687.482C935.409 692.217 925.875 695.222 915.633 697.065C905.537 698.88 895.242 699.48 885.033 699.759C880.346 699.887 875.665 699.941 870.978 699.968C865.413 700.005 859.853 700 854.288 700H745.695C740.13 700 734.571 700 729.005 699.968C724.319 699.941 719.632 699.887 714.951 699.759C704.742 699.48 694.447 698.88 684.35 697.065C674.109 695.222 664.58 692.217 655.271 687.482C646.128 682.828 637.756 676.743 630.499 669.491C623.241 662.233 617.161 653.866 612.507 644.718C607.772 635.414 604.767 625.88 602.925 615.639C601.109 605.542 600.509 595.247 600.23 585.038C600.102 580.352 600.048 575.67 600.021 570.984C600 565.419 600 559.859 600 554.294V445.701C600 440.136 600 434.576 600.032 429.011C600.059 424.324 600.112 419.637 600.241 414.956C600.52 404.747 601.119 394.452 602.935 384.356C604.778 374.115 607.783 364.586 612.518 355.277C617.172 346.133 623.257 337.762 630.509 330.504C637.767 323.246 646.133 317.167 655.282 312.512C664.586 307.777 674.12 304.772 684.361 302.93C694.458 301.114 704.752 300.514 714.961 300.236C719.648 300.107 724.329 300.054 729.016 300.027C734.576 300 740.136 300 745.701 300H854.294C859.859 300 865.419 300 870.984 300.032C875.67 300.059 880.357 300.112 885.038 300.241C895.247 300.52 905.542 301.119 915.639 302.935C925.88 304.778 935.409 307.783 944.718 312.518C953.861 317.172 962.233 323.257 969.491 330.509C976.748 337.767 982.828 346.133 987.482 355.282C992.217 364.586 995.222 374.12 997.065 384.361C998.88 394.458 999.48 404.752 999.759 414.961C999.887 419.648 999.941 424.329 999.968 429.016C1000.01 434.581 1000 440.141 1000 445.706V554.299L999.994 554.294Z"/>
+              <path fill="#EDECEC" d="M920.015 424.958L805.919 359.086C802.256 356.97 797.735 356.97 794.071 359.086L679.981 424.958C676.901 426.736 675 430.025 675 433.587V566.419C675 569.981 676.901 573.269 679.981 575.048L794.077 640.92C797.74 643.036 802.261 643.036 805.925 640.92L920.02 575.048C923.1 573.269 925.001 569.981 925.001 566.419V433.587C925.001 430.025 923.1 426.736 920.02 424.958H920.015ZM912.848 438.911L802.706 629.682C801.961 630.968 799.995 630.443 799.995 628.954V504.039C799.995 501.543 798.662 499.234 796.498 497.981L688.321 435.526C687.036 434.781 687.561 432.816 689.05 432.816H909.334C912.462 432.816 914.417 436.206 912.853 438.917H912.848V438.911Z"/>
+            </svg>
+            <span class="logo-name">Cursor</span>
+          </div>
           <span class="x" aria-hidden="true">×</span>
-          <svg class="logo logo-adobe" viewBox="0 0 30 26" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adobe">
-            <rect width="30" height="26" rx="4" fill="#EB1000"/>
-            <path fill="#fff" d="M19.1 3h7.1L14.8 23h-6.5L19.1 3zM10.5 3H3.4l6.5 12.4 2.9-5.2L10.5 3z"/>
-          </svg>
+          <div class="logo-pair">
+            <svg class="logo logo-adobe" viewBox="0 0 30 26" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe">
+              <rect width="30" height="26" rx="4" fill="#EB1000"/>
+              <path fill="#fff" d="M19.1 3h7.1L14.8 23h-6.5L19.1 3zM10.5 3H3.4l6.5 12.4 2.9-5.2L10.5 3z"/>
+            </svg>
+            <span class="logo-name">Adobe</span>
+          </div>
         </div>
+        <p class="kicker">Conversation Outline</p>
         <h1>Principal Engineer @ Adobe</h1>
-        <p>Conversation outline</p>
       </header>
 
       <div class="layout">
-        <aside class="objectives">
-          <h2>Objectives</h2>
-          <ol>
-            <li>
-              <strong>Understand Adobe's current AI Development landscape, challenges + opportunities</strong>
-            </li>
-            <li>
-              <strong>How Cursor differentiates from GitHub Copilot and Claude Code</strong>
-            </li>
-            <li>
-              <strong>Understand Adobe’s decision-making process + path to broader adoption</strong>
-            </li>
-            <li>
-              <strong>Maximize day-to-day effectiveness with Cursor</strong>
-            </li>
-          </ol>
+        <aside class="sidebar">
+          <div class="objectives">
+            <h2>Objectives</h2>
+            <ol>
+              <li><strong>Understand Adobe's current AI Development landscape, challenges + opportunities</strong></li>
+              <li><strong>How Cursor differentiates from GitHub Copilot and Claude Code</strong></li>
+              <li><strong>Understand Adobe’s decision-making process + path to broader adoption</strong></li>
+              <li><strong>Maximize day-to-day effectiveness with Cursor</strong></li>
+            </ol>
+          </div>
+
+          <nav class="nav" id="section-nav" aria-label="Conversation sections"></nav>
         </aside>
 
-        <main class="content">
-          <nav class="toc">
-            <a href="#ai-landscape">Current AI Landscape</a>
-            <a href="#legacy-code">Legacy Code</a>
-            <a href="#organization">Organization</a>
-            <a href="#day-to-day">More Effective Day-to-Day Use</a>
-          </nav>
-
-          <section id="ai-landscape">
-            <h2>1. Current AI Landscape</h2>
-            <p class="objective-headline">
-              Objective: Understand Adobe's current AI Development landscape, challenges + opportunities
-            </p>
-
-            <div class="question">
-              <h3>Walk me through how AI coding tools are being used today.</h3>
-              <p>Team is using <strong>Copilot</strong> and <strong>Claude Code</strong> — where does each show up in real workflows?</p>
+        <main class="main">
+          <div class="topbar">
+            <h2 id="active-section-title">Current AI Landscape</h2>
+            <div class="topbar-tools">
+              <button type="button" class="primary-btn" id="prev-btn">Previous</button>
+              <button type="button" class="primary-btn" id="next-btn">Next section</button>
             </div>
-
-            <div class="question">
-              <h3>What pain points are being addressed?</h3>
-              <p>As it relates to folks within the Creative Cloud business unit.</p>
-            </div>
-
-            <div class="question">
-              <h3>What does success look like?</h3>
-            </div>
-
-            <div class="question">
-              <h3>What about budget?</h3>
-            </div>
-
-            <div class="question">
-              <h3>Where in the SDLC do these tools plug in?</h3>
-            </div>
-
-            <div class="question">
-              <h3>Are developers choosing individually or is it team-based?</h3>
-              <p>There’s an open policy — what typically drives teams toward a tool?</p>
-            </div>
-          </section>
-
-          <section id="legacy-code">
-            <h2>2. Legacy Code</h2>
-            <p class="objective-headline">
-              Objective: Understand Adobe's current AI Development landscape, challenges + opportunities
-            </p>
-
-            <div class="question">
-              <h3>Adobe has some incredibly large monorepos. How does that impact AI-assisted development today?</h3>
-            </div>
-          </section>
-
-          <section id="organization">
-            <h2>3. Organization</h2>
-            <p class="objective-headline">
-              Objective: Understand Adobe’s decision-making process + path to broader adoption
-            </p>
-
-            <div class="question">
-              <h3>If Adobe eventually standardized—or at least recommended—one AI coding workflow, how would those decisions typically get made?</h3>
-            </div>
-
-            <div class="question">
-              <h3>What teams are involved?</h3>
-            </div>
-
-            <div class="question">
-              <h3>Security process?</h3>
-            </div>
-          </section>
-
-          <section id="day-to-day">
-            <h2>4. More Effective Day-to-Day Use</h2>
-            <p class="objective-headline">
-              Objective: Maximize day-to-day effectiveness with Cursor
-            </p>
-
-            <div class="question">
-              <h3>Model selection</h3>
-            </div>
-
-            <div class="question">
-              <h3>Context management</h3>
-            </div>
-
-            <a
-              class="guide-box"
-              href="https://rawcdn.githack.com/elsasolorio05/express/cursor/adobe-cursor-utilization-043d/cursor-utilization/index.html"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              guide
-            </a>
-          </section>
+          </div>
+          <div id="section-content"></div>
         </main>
       </div>
     </div>
+
+    <script>
+      const GUIDE_URL =
+        "https://rawcdn.githack.com/elsasolorio05/express/cursor/adobe-cursor-utilization-043d/cursor-utilization/index.html";
+
+      const sections = [
+        {
+          id: "ai-landscape",
+          title: "Current AI Landscape",
+          summary: "Tools, pain points, success, budget, SDLC, adoption",
+          objective:
+            "Objective: Understand Adobe's current AI Development landscape, challenges + opportunities",
+          questions: [
+            {
+              badge: "Opener",
+              prompt: "Walk me through how AI coding tools are being used today.",
+              detail:
+                "Team is using <strong>Copilot</strong> and <strong>Claude Code</strong> — where does each show up in real workflows?",
+            },
+            {
+              badge: "Creative Cloud",
+              prompt: "What pain points are being addressed?",
+              detail: "As it relates to folks within the Creative Cloud business unit.",
+            },
+            {
+              badge: "Outcomes",
+              prompt: "What does success look like?",
+            },
+            {
+              badge: "Economics",
+              prompt: "What about budget?",
+            },
+            {
+              badge: "Workflow",
+              prompt: "Where in the SDLC do these tools plug in?",
+            },
+            {
+              badge: "Adoption",
+              prompt: "Are developers choosing individually or is it team-based?",
+              detail: "There’s an open policy — what typically drives teams toward a tool?",
+            },
+          ],
+        },
+        {
+          id: "legacy-code",
+          title: "Legacy Code",
+          summary: "Monorepos, context limits, practical impact",
+          objective:
+            "Objective: Understand Adobe's current AI Development landscape, challenges + opportunities",
+          questions: [
+            {
+              badge: "Scale",
+              prompt:
+                "Adobe has some incredibly large monorepos. How does that impact AI-assisted development today?",
+            },
+          ],
+        },
+        {
+          id: "organization",
+          title: "Organization",
+          summary: "Decision-making, stakeholders, security",
+          objective:
+            "Objective: Understand Adobe’s decision-making process + path to broader adoption",
+          questions: [
+            {
+              badge: "Governance",
+              prompt:
+                "If Adobe eventually standardized—or at least recommended—one AI coding workflow, how would those decisions typically get made?",
+            },
+            {
+              badge: "Stakeholders",
+              prompt: "What teams are involved?",
+            },
+            {
+              badge: "Risk",
+              prompt: "Security process?",
+            },
+          ],
+        },
+        {
+          id: "day-to-day",
+          title: "More Effective Day-to-Day Use",
+          summary: "Model selection & context management",
+          objective: "Objective: Maximize day-to-day effectiveness with Cursor",
+          questions: [
+            {
+              badge: "Models",
+              prompt: "Model selection",
+            },
+            {
+              badge: "Context",
+              prompt: "Context management",
+            },
+          ],
+          showGuide: true,
+        },
+      ];
+
+      let activeId = sections[0].id;
+
+      const navEl = document.getElementById("section-nav");
+      const titleEl = document.getElementById("active-section-title");
+      const contentEl = document.getElementById("section-content");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+
+      function getActive() {
+        return sections.find((s) => s.id === activeId) || sections[0];
+      }
+
+      function renderNav() {
+        navEl.innerHTML = sections
+          .map((section, index) => {
+            const active = section.id === activeId ? "active" : "";
+            return `
+              <button class="nav-item ${active}" type="button" data-section="${section.id}">
+                <span class="index">${index + 1}</span>
+                <strong>${section.title}</strong>
+                <span>${section.summary}</span>
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      function renderContent() {
+        const section = getActive();
+        const index = sections.findIndex((s) => s.id === section.id);
+        titleEl.textContent = section.title;
+        prevBtn.disabled = index <= 0;
+        nextBtn.disabled = index >= sections.length - 1;
+        nextBtn.textContent = index >= sections.length - 1 ? "Last section" : "Next section";
+
+        const questions = section.questions
+          .map(
+            (q, i) => `
+              <article class="question">
+                <span class="badge">Q${i + 1} · ${q.badge}</span>
+                <h3>${q.prompt}</h3>
+                ${q.detail ? `<p>${q.detail}</p>` : ""}
+              </article>
+            `
+          )
+          .join("");
+
+        const guide = section.showGuide
+          ? `<a class="guide-box" href="${GUIDE_URL}" target="_blank" rel="noopener noreferrer">guide</a>`
+          : "";
+
+        contentEl.innerHTML = `
+          <p class="objective-headline">${section.objective}</p>
+          <div class="panel">
+            ${questions}
+            ${guide}
+          </div>
+        `;
+      }
+
+      function setActive(id) {
+        activeId = id;
+        renderNav();
+        renderContent();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      navEl.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-section]");
+        if (!button) return;
+        setActive(button.dataset.section);
+      });
+
+      prevBtn.addEventListener("click", () => {
+        const index = sections.findIndex((s) => s.id === activeId);
+        if (index > 0) setActive(sections[index - 1].id);
+      });
+
+      nextBtn.addEventListener("click", () => {
+        const index = sections.findIndex((s) => s.id === activeId);
+        if (index < sections.length - 1) setActive(sections[index + 1].id);
+      });
+
+      renderNav();
+      renderContent();
+    </script>
   </body>
 </html>
