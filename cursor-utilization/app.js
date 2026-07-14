@@ -85,36 +85,103 @@ const sections = [
     ],
   },
   {
-    id: "context-management",
-    nav: "Context management",
-    kicker: "02 · Context",
-    title: "Context management",
+    id: "modes",
+    nav: "Modes",
+    kicker: "02 · Modes",
+    title: "Modes",
     intro:
-      "Pick the right mode before the right model. Wrong mode wastes tokens and quality faster than wrong model.",
+      "Different ways of interacting with the AI depending on the type of work you want it to perform. The mode determines how much autonomy the AI has, how much context it gathers, and whether it can take actions vs. just provide guidance.",
     blocks: [
       {
-        title: "Pick the right mode",
+        title: "Choose by job and control",
+        html: `
+          <p>Wrong mode wastes tokens and quality faster than wrong model. Match mode to the work—then pick the model.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mode</th>
+                  <th>Best for</th>
+                  <th>AI behavior</th>
+                  <th>Developer control</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ask</strong></td>
+                  <td>Questions, explanations</td>
+                  <td>Gives answers, no major changes</td>
+                  <td>Highest</td>
+                </tr>
+                <tr>
+                  <td><strong>Agent</strong></td>
+                  <td>Building features, fixing bugs, refactoring</td>
+                  <td>Plans + edits + runs commands</td>
+                  <td>Lowest (more autonomous)</td>
+                </tr>
+                <tr>
+                  <td><strong>Plan</strong></td>
+                  <td>Designing approach before coding</td>
+                  <td>Creates implementation strategy</td>
+                  <td>High</td>
+                </tr>
+                <tr>
+                  <td><strong>Debug</strong></td>
+                  <td>Finding and fixing issues</td>
+                  <td>Investigates root causes</td>
+                  <td>Medium</td>
+                </tr>
+                <tr>
+                  <td><strong>Multitask</strong></td>
+                  <td>Multiple parallel tasks</td>
+                  <td>Handles several workflows at once</td>
+                  <td>Lower</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+      },
+      {
+        title: "How to use each mode",
         html: `
           <div class="mode-list">
             <div class="mode-item">
               <div class="mode-name">Ask</div>
-              <p class="mode-desc">Read-only understanding (“how does auth work?”)</p>
+              <p class="mode-desc">Read-only understanding—explanations and Q&amp;A without editing the codebase. Highest developer control.</p>
             </div>
             <div class="mode-item">
               <div class="mode-name">Plan</div>
-              <p class="mode-desc">Multi-file features, unclear scope—save the plan to the repo</p>
+              <p class="mode-desc">Design the approach before coding. Multi-file features and unclear scope—save the plan to the repo.</p>
             </div>
             <div class="mode-item">
               <div class="mode-name">Agent</div>
-              <p class="mode-desc">Implement, edit, run commands</p>
+              <p class="mode-desc">Most autonomous: implement, edit, and run commands. Use when you’re ready for the AI to take action.</p>
             </div>
             <div class="mode-item">
               <div class="mode-name">Debug</div>
-              <p class="mode-desc">Reproducible but unclear bugs</p>
+              <p class="mode-desc">Reproducible but unclear bugs. Investigates root causes with medium developer control.</p>
             </div>
+            <div class="mode-item">
+              <div class="mode-name">Multitask</div>
+              <p class="mode-desc">Several workflows in parallel. Lower control—keep scopes tight so parallel work stays coherent.</p>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Rule of thumb:</strong> start in Ask or Plan when scope is unclear; switch to Agent (or Debug) once the path is clear.
           </div>
         `,
       },
+    ],
+  },
+  {
+    id: "context-management",
+    nav: "Context management",
+    kicker: "03 · Context",
+    title: "Context management",
+    intro:
+      "Pick the right mode before the right model. Then keep the context window lean so every mode stays sharp.",
+    blocks: [
       {
         title: "Make org knowledge durable",
         html: `
